@@ -13,6 +13,7 @@ import BaseCard from '@/components/BaseCard';
 import Svg, { Circle } from 'react-native-svg';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useTheme } from '@/context/ThemeContext';
+import MtdDashboardWidget from '@/components/MtdDashboardWidget';
 
 export const BulletPoints = () => {
 	const { colors } = useTheme();
@@ -63,6 +64,7 @@ export default function Home() {
 						</View>
 					</View>
 				</View>
+				<MtdDashboardWidget />
 				<View className='gap-4'>
 					<BaseCard className='p-4'>
 						<TouchableOpacity onPress={() => router.push('/userInfo')}>
