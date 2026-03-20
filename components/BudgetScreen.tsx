@@ -1,17 +1,19 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { format } from 'date-fns';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ThemeToggle from './ThemeToggle';
 import BaseCard from './BaseCard';
 import { useTheme } from '@/context/ThemeContext';
 import TransactionList from '@/components/TransactionList';
 import { useBudgetData } from '@/hooks/useBudgetData';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, FontAwesome5 } from '@expo/vector-icons';
 
 const BudgetScreen: React.FC = () => {
 	const insets = useSafeAreaInsets();
 	const { colors } = useTheme();
+	const router = useRouter();
 	const budget = useBudgetData();
 
 	return (
@@ -53,6 +55,28 @@ const BudgetScreen: React.FC = () => {
 						</Text>
 					</View>
 				</BaseCard>
+
+				<TouchableOpacity onPress={() => router.push('/(stack)/addMtdTransaction')}>
+					<BaseCard className='bg-indigo-50 dark:bg-indigo-900/30'>
+						<View className='flex-row items-center justify-between'>
+							<View className='flex-row items-center gap-3'>
+								<View className='bg-indigo-600 p-2 rounded-lg'>
+									<FontAwesome5 name='file-invoice-dollar' size={20} color='white' />
+								</View>
+								<View>
+									<Text className='text-light-text dark:text-dark-text font-semibold'>
+										MTD Tax Records
+									</Text>
+									<Text className='text-light-text dark:text-dark-text text-xs opacity-70'>
+										Track income & expenses for HMRC
+									</Text>
+								</View>
+							</View>
+							<Ionicons name='chevron-forward' size={20} color={colors.text} />
+						</View>
+					</BaseCard>
+				</TouchableOpacity>
+
 				<TransactionList budget={budget} />
 			</View>
 		</View>
