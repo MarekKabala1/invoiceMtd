@@ -158,3 +158,61 @@ export const appSettings = sqliteTable('app_settings', {
 	createdAt: text('created_at').default(sql`CURRENT_TIMESTAMP`),
 	updatedAt: text('updated_at').default(sql`CURRENT_TIMESTAMP`),
 });
+
+// MTD for Income Tax tables
+
+export const mtdTransactions = sqliteTable('mtd_transactions', {
+	id: text('id').primaryKey(),
+	date: text('date').notNull(),
+	description: text('description').notNull(),
+	amount: real('amount').notNull(),
+	type: text('type').notNull(),
+	category: text('category').notNull(),
+	taxYear: text('tax_year').notNull(),
+	quarter: integer('quarter').notNull(),
+	receiptRef: text('receipt_ref'),
+	notes: text('notes'),
+	createdAt: text('created_at').notNull(),
+});
+
+export const mtdQuarterlySummary = sqliteTable('mtd_quarterly_summary', {
+	id: text('id').primaryKey(),
+	taxYear: text('tax_year').notNull(),
+	quarter: integer('quarter').notNull(),
+	periodStart: text('period_start').notNull(),
+	periodEnd: text('period_end').notNull(),
+	submissionDeadline: text('submission_deadline').notNull(),
+	totalTurnover: real('total_turnover').notNull().default(0),
+	costOfGoodsAllowable: real('cost_of_goods_allowable').notNull().default(0),
+	employeeCosts: real('employee_costs').notNull().default(0),
+	premisesRunningCosts: real('premises_running_costs').notNull().default(0),
+	maintenanceCosts: real('maintenance_costs').notNull().default(0),
+	advertisingCosts: real('advertising_costs').notNull().default(0),
+	businessEntertainmentCosts: real('business_entertainment_costs').notNull().default(0),
+	interestOnBankLoans: real('interest_on_bank_loans').notNull().default(0),
+	professionalFees: real('professional_fees').notNull().default(0),
+	depreciation: real('depreciation').notNull().default(0),
+	otherAllowableExpenses: real('other_allowable_expenses').notNull().default(0),
+	otherDisallowableExpenses: real('other_disallowable_expenses').notNull().default(0),
+	totalAllowableExpenses: real('total_allowable_expenses').notNull().default(0),
+	netProfit: real('net_profit').notNull().default(0),
+	status: text('status').notNull().default('not_started'),
+	lastCalculatedAt: text('last_calculated_at'),
+	updatedAt: text('updated_at').notNull(),
+});
+
+export const mtdAnnualSummary = sqliteTable('mtd_annual_summary', {
+	id: text('id').primaryKey(),
+	taxYear: text('tax_year').notNull().unique(),
+	finalDeclarationDeadline: text('final_declaration_deadline').notNull(),
+	totalTurnover: real('total_turnover').notNull().default(0),
+	totalAllowableExpenses: real('total_allowable_expenses').notNull().default(0),
+	netProfit: real('net_profit').notNull().default(0),
+	estimatedTaxableProfit: real('estimated_taxable_profit').notNull().default(0),
+	estimatedIncomeTax: real('estimated_income_tax').notNull().default(0),
+	estimatedNI: real('estimated_ni').notNull().default(0),
+	estimatedTotalTax: real('estimated_total_tax').notNull().default(0),
+	personalAllowanceUsed: real('personal_allowance_used').notNull().default(12570),
+	status: text('status').notNull().default('in_progress'),
+	updatedAt: text('updated_at').notNull(),
+});
